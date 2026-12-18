@@ -1,12 +1,32 @@
 # Accidental `burnV3` on HyperSwap's DelegatedPositionVault — recovery request
 
+> ## ✅ RESOLVED — 2026-12-18
+>
+> The HyperSwap team returned position `#193999` to its owner on
+> **2026-12-18 at 11:59 UTC**, in
+> [`0x8b535432…3a0128a2`](https://hyperevmscan.io/tx/0x8b535432b56e285d2b547344ac3fdb464d7b51d37ff148906a0706df3a0128a2)
+> — the fourth `pause()` → `emergencyWithdrawERC721()` → `unpause()` recovery
+> this vault has seen.
+>
+> The position came back **fully intact**: liquidity `585,279,903,536,871`,
+> identical to what went in, same tick range, nothing skimmed.
+>
+> **Thank you to the HyperSwap team, and to the Hyperliquid moderator who
+> relayed the request when no other channel was reachable.**
+>
+> This repository stays up, unchanged below, as a reference for the next person
+> who clicks that button. If that's you: the summary is that the principal is
+> *not* recoverable by you, only the team can return it, and the sections below
+> show exactly how to document your case.
+
 A factual, fully verifiable record of a user-error interaction with HyperSwap's
 `DelegatedPositionVault`, and a request for the same administrative recovery the
-HyperSwap team has already performed three times.
+HyperSwap team had already performed three times before this one.
 
-**This is not a bug report and not an accusation.** The contract behaved exactly
-as documented. The mistake was the user's. This repository exists because there
-is currently no working support channel to reach the team through.
+**This was never a bug report and never an accusation.** The contract behaved
+exactly as documented. The mistake was the user's. This repository exists
+because at the time there was no working support channel to reach the team
+through.
 
 ---
 
@@ -116,3 +136,41 @@ sign a message.** Do not interact with that server.
 
 Issue [#2](https://github.com/HyperSwap-Labs/how-tos-burn-and-earn-v3/issues/2)
 in `HyperSwap-Labs/how-tos-burn-and-earn-v3`, or an issue in this repository.
+
+---
+
+## Outcome
+
+| | |
+|---|---|
+| Recovery transaction | [`0x8b535432…3a0128a2`](https://hyperevmscan.io/tx/0x8b535432b56e285d2b547344ac3fdb464d7b51d37ff148906a0706df3a0128a2) |
+| Date | 2026-12-18, 11:59 UTC |
+| Returned to | `0x9bA1093FFab5C6DFa608C3940e1eCdE2a7b65990` |
+| Liquidity on return | `585,279,903,536,871` — unchanged |
+| Tick range on return | −297,577 / −295,663 — unchanged |
+| Days locked | 8 |
+
+### What actually worked
+
+Four channels were tried. Three produced nothing:
+
+- **Discord** — the invite in the official docs was unreachable (see the note above).
+- **GitHub issues** — no maintainer has ever replied in the `how-tos-*` repos.
+- **X / Twitter** — DMs closed.
+
+What worked was a **support ticket in the Hyperliquid Discord**, where a
+moderator pinged the HyperSwap team directly. Access to HyperSwap's own Discord
+followed, and the recovery was executed the same day.
+
+### If this happened to you
+
+1. Stop. The principal is not recoverable by you — no function in the vault
+   allows it, and `decreaseLiquidity` does not exist in its bytecode. Only the
+   contract owner can return the position NFT.
+2. Document the case: wallet, transaction hash, position id, receipt id, and the
+   precedent recoveries listed above. Precedents are what turn the request from
+   a favour into routine.
+3. Own the mistake in writing. The contract did what it says it does.
+4. Go through the Hyperliquid Discord ticket system if HyperSwap is unreachable.
+5. **Never** connect a wallet, sign an unreadable message, or respond to a DM
+   offering to help you recover funds. Every single one of those is a thief.
